@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up Form Validation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
+        rel="stylesheet">
+
+  <style>
+    body {
+      background: #f4f7fc;
+      font-family: Arial, sans-serif;
+    }
+    .signup-container {
+      width: 400px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      margin: 50px auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="signup-container">
+    <h3 class="text-center mb-3">Sign Up</h3>
+
+    <form id="signupForm">
+
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="name" class="form-control">
+        <span class="error" id="nameError"></span>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="text" id="email" class="form-control">
+        <span class="error" id="emailError"></span>
+      </div>
+
+      <!-- Mobile -->
+      <div class="mb-3">
+        <label class="form-label">Mobile Number</label>
+        <input type="text" id="mobile" class="form-control">
+        <span class="error" id="mobileError"></span>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="form-control">
+        <span class="error" id="passwordError"></span>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" id="cpassword" class="form-control">
+        <span class="error" id="cpasswordError"></span>
+      </div>
+
+      <!-- Terms and Conditions -->
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="terms">
+        <label class="form-check-label" for="terms">
+          I agree to the <a href="#">Terms & Conditions</a>
+        </label>
+        <span class="error" id="termsError"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+    </form>
+    
+  </div>
+
+  <!-- JavaScript Validation -->
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Stop form submission
+
+      let valid = true;
+
+      // Elements
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const cpassword = document.getElementById("cpassword").value.trim();
+      const terms = document.getElementById("terms").checked;
+
+      // Error Fields
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const mobileError = document.getElementById("mobileError");
+      const passwordError = document.getElementById("passwordError");
+      const cpasswordError = document.getElementById("cpasswordError");
+      const termsError = document.getElementById("termsError");
+
+      // Reset Errors
+      nameError.textContent = "";
+      emailError.textContent = "";
+      mobileError.textContent = "";
+      passwordError.textContent = "";
+      cpasswordError.textContent = "";
+      termsError.textContent = "";
+
+      // Name Validation
+      if (name === "") {
+        nameError.textContent = "Full Name is required!";
+        valid = false;
+      }
+
+      // Email Validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        emailError.textContent = "Enter a valid email!";
+        valid = false;
+      }
+
+      // Mobile Number Validation
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        mobileError.textContent = "Enter a valid 10-digit number!";
+        valid = false;
+      }
+
+      // Password Validation
+      if (password.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters!";
+        valid = false;
+      }
+
+      // Confirm Password
+      if (password !== cpassword) {
+        cpasswordError.textContent = "Passwords do not match!";
+        valid = false;
+      }
+
+      // Terms and Conditions Validation
+      if (!terms) {
+        termsError.textContent = "You must agree to the terms!";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("✅ Sign Up Successful!");
+        this.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
